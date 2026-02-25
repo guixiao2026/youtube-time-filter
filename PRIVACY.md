@@ -1,4 +1,4 @@
-# Privacy Policy — YouTube Time Filter
+# Privacy Policy — YouTube Feed Optimizer
 
 This extension does not collect, store, or transmit any personal data.
 

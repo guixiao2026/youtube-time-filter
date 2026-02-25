@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Time Filter",
+  "name": "YouTube Feed Optimizer",
   "version": "1.0.0",
-  "description": "Hide old videos from YouTube homepage based on upload date",
+  "description": "Optimize your YouTube homepage — prioritize fresh, relevant content and customize your viewing experience.",
   "permissions": [
     "storage",
     "activeTab",
