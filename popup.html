@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>YouTube Time Filter</h1>
+
+    <div class="row toggle-row">
+      <label class="switch">
+        <input type="checkbox" id="enabled">
+        <span class="slider"></span>
+      </label>
+      <span>啟用過濾</span>
+    </div>
+
+    <div class="row" id="thresholdRow">
+      <label for="threshold">顯示最近上傳的影片：</label>
+      <select id="threshold">
+        <option value="7">1 週</option>
+        <option value="14">2 週</option>
+        <option value="30">1 個月</option>
+        <option value="90">3 個月</option>
+        <option value="180">6 個月</option>
+        <option value="365">1 年</option>
+      </select>
+    </div>
+
+    <div class="row toggle-row">
+      <label class="switch">
+        <input type="checkbox" id="hideShorts">
+        <span class="slider"></span>
+      </label>
+      <span>隱藏 Shorts</span>
+    </div>
+
+    <div class="row toggle-row">
+      <label class="switch">
+        <input type="checkbox" id="hideMixes">
+        <span class="slider"></span>
+      </label>
+      <span>隱藏合輯</span>
+    </div>
+
+    <div class="row toggle-row">
+      <label class="switch">
+        <input type="checkbox" id="hidePosts">
+        <span class="slider"></span>
+      </label>
+      <span>隱藏貼文</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="row stats">
+      本頁已隱藏：<span id="count">0</span> 部影片
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
