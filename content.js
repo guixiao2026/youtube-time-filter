@@ -146,6 +146,12 @@
     }
   }
 
+  function isPostShelf(shelf) {
+    const title = shelf.querySelector("#title")
+      ?.textContent?.trim() ?? "";
+    return /post|貼文/i.test(title);
+  }
+
   function hideShortsShelf() {
     const shelves = document.querySelectorAll(
       "ytd-rich-shelf-renderer[is-shorts]"
@@ -159,9 +165,23 @@
     });
   }
 
+  function hidePostsShelf() {
+    const shelves = document.querySelectorAll(
+      "ytd-rich-shelf-renderer:not([is-shorts])"
+    );
+    shelves.forEach((shelf) => {
+      if (config.hidePosts && isPostShelf(shelf)) {
+        shelf.classList.add("ytf-hidden");
+      } else {
+        shelf.classList.remove("ytf-hidden");
+      }
+    });
+  }
+
   function refilterAll() {
     hiddenCount = 0;
     hideShortsShelf();
+    hidePostsShelf();
     const cards = document.querySelectorAll(
       "ytd-rich-item-renderer"
     );
@@ -206,6 +226,15 @@
             if (config.hideShorts) {
               node.classList.add("ytf-hidden");
             }
+          }
+          if (
+            node.matches?.(
+              "ytd-rich-shelf-renderer:not([is-shorts])"
+            ) &&
+            config.hidePosts &&
+            isPostShelf(node)
+          ) {
+            node.classList.add("ytf-hidden");
           }
           if (node.matches?.("ytd-rich-item-renderer")) {
             processCard(node);
